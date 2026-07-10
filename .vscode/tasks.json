@@ -1,0 +1,41 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start FastAPI Backend",
+            "type": "shell",
+            "command": "uvicorn app:app --reload",
+            "options": {
+                "cwd": "${workspaceFolder}/backend"
+            },
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "group": "backend",
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Start React Frontend",
+            "type": "shell",
+            "command": "npm start",
+            "options": {
+                "cwd": "${workspaceFolder}/frontend"
+            },
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "group": "frontend",
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Start Full System",
+            "dependsOn": ["Start FastAPI Backend", "Start React Frontend"],
+            "dependsOrder": "parallel",
+            "problemMatcher": []
+        }
+    ]
+}

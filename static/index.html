@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Healthcare Assistant</title>
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+
+<div id="auth-view" class="app-container" style="justify-content: center; align-items: center; min-height: 100vh;">
+    <div class="glass-panel" style="width: 100%; max-width: 400px;">
+        <h2 class="gradient-text" style="text-align: center; margin-bottom: 2rem;">AI Health Assistant</h2>
+        
+        <form id="login-form">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="auth-email" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="auth-password" class="form-input" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">Login</button>
+            <p style="text-align: center; font-size: 0.85rem; color: var(--text-muted);">
+                Don't have an account? <a href="#" id="toggle-auth" style="color: var(--secondary);">Register</a>
+            </p>
+            <div id="auth-error" style="color: var(--danger); font-size: 0.85rem; text-align: center; margin-top: 1rem;" class="hidden"></div>
+        </form>
+    </div>
+</div>
+
+<div id="dashboard-view" class="app-container hidden fade-in">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="gradient-text" style="margin-bottom: 2rem; font-size: 1.5rem;">AI Health</h2>
+        
+        <nav style="display: flex; flex-direction: column; gap: 0.5rem; flex: 1;">
+            <div class="nav-item active" data-target="predict-section">Risk Assessment</div>
+            <div class="nav-item" data-target="chat-section">AI Assistant</div>
+            <div class="nav-item" data-target="profile-section">My Profile</div>
+        </nav>
+        
+        <button id="logout-btn" class="btn btn-secondary">Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Predict Section -->
+        <section id="predict-section" class="fade-in">
+            <h2 style="margin-bottom: 1.5rem;">New Risk Assessment</h2>
+            <div class="glass-panel">
+                <form id="predict-form" class="grid-2">
+                    <div class="form-group"><label>Age</label><input type="number" id="p-age" class="form-input" required></div>
+                    <div class="form-group"><label>Glucose</label><input type="number" id="p-glucose" class="form-input" required></div>
+                    <div class="form-group"><label>Blood Pressure</label><input type="number" id="p-bp" class="form-input" required></div>
+                    <div class="form-group"><label>BMI</label><input type="number" step="0.1" id="p-bmi" class="form-input" required></div>
+                    <div class="form-group"><label>HbA1c</label><input type="number" step="0.1" id="p-hba1c" class="form-input" required></div>
+                    <div class="form-group"><label>Cholesterol</label><input type="number" id="p-chol" class="form-input" required></div>
+                    
+                    <!-- Other required fields (defaulting some for UI simplicity) -->
+                    <input type="hidden" id="p-preg" value="0">
+                    <input type="hidden" id="p-skin" value="20">
+                    <input type="hidden" id="p-ins" value="80">
+                    <input type="hidden" id="p-dpf" value="0.5">
+                    <input type="hidden" id="p-ex" value="3">
+                    <input type="hidden" id="p-diet" value="2">
+                    <input type="hidden" id="p-smoke" value="0">
+                    <input type="hidden" id="p-alc" value="0">
+                    <input type="hidden" id="p-sleep" value="7">
+                    <input type="hidden" id="p-parent" value="0">
+                    <input type="hidden" id="p-gen" value="1">
+
+                    <div style="grid-column: span 2; margin-top: 1rem;">
+                        <button type="submit" class="btn btn-primary" id="btn-predict">Run Assessment</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="result-container" class="glass-panel hidden" style="margin-top: 2rem;">
+                <h3 id="result-risk-level" class="gradient-text" style="font-size: 1.5rem;"></h3>
+                <p id="result-probability" style="color: var(--text-muted); margin-bottom: 1rem;"></p>
+                <ul id="result-reasons" style="margin-bottom: 1.5rem; padding-left: 1.5rem; color: var(--text-muted);"></ul>
+                
+                <a id="download-report-btn" class="btn btn-secondary" target="_blank" style="text-decoration: none;">Download PDF Report</a>
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section id="chat-section" class="hidden fade-in">
+            <h2 style="margin-bottom: 1.5rem;">AI Health Assistant</h2>
+            <div class="glass-panel" style="padding: 0;">
+                <div class="chat-container">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="chat-message bot">Hello! I'm your AI health assistant. I can give you personalized advice based on your latest risk assessment. How can I help you today?</div>
+                    </div>
+                    <form id="chat-form" class="chat-input-area">
+                        <input type="text" id="chat-input" class="form-input" placeholder="Ask about your health..." required>
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile-section" class="hidden fade-in">
+            <h2 style="margin-bottom: 1.5rem;">My Profile</h2>
+            <div class="glass-panel" style="max-width: 500px;">
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="prof-name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="prof-age" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                    <div id="profile-msg" style="color: var(--accent); margin-top: 1rem; font-size: 0.85rem;" class="hidden">Saved!</div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
